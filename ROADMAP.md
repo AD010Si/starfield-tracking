@@ -7,7 +7,7 @@ The first experiment asks whether five frames reveal a satellite that looks like
 | M1 ✓ | Can we trust our inputs? | Labelled contact sheet and data audit | CPU |
 | M2 ✓ | Does motion improve detection? | Precision–recall curves on synthetic and real data | CPU and Kaggle |
 | M3 ✓ | Which sightings belong together? | Track overlays and held-out forecasts | CPU |
-| M4 | Can a known orbit explain a track? | Predicted sky path and angular errors | CPU |
+| M4 ✓ | Can a known orbit explain a track? | Predicted sky path and angular errors | CPU |
 | M5 | Can observations improve a forecast? | Multi-pass orbit fit and replay | CPU |
 
 ## M1 · Make a small sky we can check

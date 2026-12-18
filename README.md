@@ -2,7 +2,7 @@
 
 Can we spot a faint satellite among thousands of stars, follow it across frames and predict where it will appear next?
 
-**M3 complete** · Tracking and forecasts evaluated on synthetic crossings.
+**M4 complete** · [Historical ISS pass](#m4--matching-a-track-to-a-known-orbit) simulated with SGP4. M5 will fit orbital states across passes.
 
 The planned demo will replay a calibrated simulated observation. It will overlay detections, linked tracks and a forecast made before revealing the last frames. A separate gallery will show how the detector performs on real telescope images.
 
@@ -146,3 +146,37 @@ python scripts/eval_tracking.py
 ```
 
 [Tracker](src/starfield/tracking.py) · [Experiment](scripts/eval_tracking.py) · [Full results](docs/results/m3.json)
+
+## M4 · Matching a track to a known orbit
+
+![Projected and tracked ISS path on the sensor and angular errors by catalogue entry](docs/figures/m4_pass.png)
+
+Can a measured pixel track be explained by a known orbit? This experiment uses a historical ISS pass over New Delhi on 3 July 2018, from 22:15:08.0 to 22:15:27.5 UTC. The observer is at 28.6139° N, 77.209° E and 216 m elevation. The simulated pass reaches 22.72° above the horizon.
+
+1. Propagate the July ISS two-line element set (TLE) with [Skyfield and SGP4](https://rhodesmill.org/skyfield/earth-satellites.html). Subtract the observer position to obtain geometric sky directions.
+2. Project onto a 256 × 256 inertially fixed pinhole camera aimed at the predicted direction at 22:15:18 UTC. Focal length is 1,200 pixels and the optical centre is (127.5, 127.5). Add independent Gaussian centroid errors with 0.35 pixel standard deviation per axis using seed 4000.
+3. Feed these positions to the M3 Kalman tracker at 2 Hz. Convert the 38 confirmed positions back to unit directions. For each candidate, measure angular separation at the same timestamps.
+4. Accept the candidate with the smallest median separation if it is within 300 arcseconds, about 1.75 pixels near the optical centre. This gate is illustrative.
+
+| Candidate | TLE epoch (UTC) | Median separation |
+|---|---|---:|
+| ISS | 2018-07-03 19:25:57 | 52.02 arcsec |
+| ISS, stale elements | 2018-05-15 14:50:34 | 75.36° |
+| FLOCK 2E-1 | 2018-05-15 09:17:09 | 155.57° |
+
+Removing the July entry returned **no match**. The May elements are about 49 days old, an extreme stress test. The wrong satellite also uses stale elements. These are easy negatives. The same July elements generate and score the simulated pass, so the residual tests camera geometry and tracking. It does not establish real satellite identification accuracy. This stage bypasses M2 and assumes calibrated centroids.
+
+As a separate propagation check, the geocentric ISS position at 2018-07-04 00:00:00 TDB differed by **1.51 m** from the JPL Horizons vector archived in [Skyfield's satellite tests](https://github.com/skyfielders/python-skyfield/blob/1.55/skyfield/tests/test_earth_satellites.py). The older TLEs come from [Skyfield's parser fixtures](https://github.com/skyfielders/python-skyfield/blob/1.55/skyfield/tests/test_io_parsing.py).
+
+### Reproduce M4
+
+From the project root, install requirements in a virtual environment. The experiment runs offline after installation.
+
+```bash
+uv venv .venv
+uv pip install -r requirements.txt
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/eval_orbit.py
+```
+
+[Projection and orbit code](src/starfield/orbit.py) · [Experiment](scripts/eval_orbit.py) · [Calibration, timestamps and results](docs/results/m4.json)
