@@ -2,9 +2,9 @@
 
 Can we spot a faint satellite among thousands of stars, follow it across frames and predict where it will appear next?
 
-**M4 complete** · [Historical ISS pass](#m4--matching-a-track-to-a-known-orbit) simulated with SGP4. M5 will fit orbital states across passes.
+**M5 complete** · [Image-to-orbit replay and J2 benchmark](#m5--image-to-orbit-replay) · [Two-body baseline](#m5--multi-pass-orbit-refinement)
 
-The planned demo will replay a calibrated simulated observation. It will overlay detections, linked tracks and a forecast made before revealing the last frames. A separate gallery will show how the detector performs on real telescope images.
+Run `.venv/bin/python scripts/build_demo.py` and open `outputs/replay.html` locally. See M2 for real telescope crops and M3 for tracking overlays.
 
 ## Layout
 
@@ -180,3 +180,82 @@ PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
 ```
 
 [Projection and orbit code](src/starfield/orbit.py) · [Experiment](scripts/eval_orbit.py) · [Calibration, timestamps and results](docs/results/m4.json)
+
+## M5 · Multi-pass orbit refinement
+
+Can two short sky tracks improve a forecast six hours later? The baseline fits a nearby orbital state to simulated directions from New Delhi. It assumes the object is already identified. M2 detections and M3 tracks are evaluated separately.
+
+![Angular errors on the third pass for matched and mismatched dynamics](docs/figures/m5_forecast.png)
+
+### Protocol
+
+Start with the July ISS state from M4 on 2018-07-03 at 20:38:46 UTC. Use 21 samples at one-second intervals per pass. The second begins at 22:15:08 UTC. Hold out the entire third window starting at 04:47:41 UTC on July 4. Observation times follow the SGP4 passes and stay fixed in the two-body control.
+
+Each simulated camera uses the M4 calibration, centred on the middle ray of its window. Seed 5000 adds independent centroid noise of 0.35 pixels per axis. The fitter receives unit directions and observer positions. Range and final-pass labels stay outside the optimizer.
+
+Perturb the initial position by (2, −3, 1) km and velocity by (2, −1, 1) m/s. Integrate Newtonian central gravity with DOP853 and fit all six components by nonlinear least squares on unit-vector differences. Allow ±50 km and ±50 m/s per component around the initial guess. Flag single-pass fits, failed convergence and boundary solutions as ambiguous. This flag is a diagnostic heuristic.
+
+### Held-out median errors
+
+| Scenario | Initial km | Fitted km | Fitted arcsec | Ambiguous |
+|---|---:|---:|---:|---|
+| Two-body, two passes | 405.42 | 11.65 | 1,239 | No |
+| First five samples | 405.42 | 315.44 | 50,520 | Yes |
+| One full pass | 405.42 | 3,138.90 | 240,055 | Yes |
+| Two passes, 1 px noise | 405.42 | 33.34 | 3,513 | No |
+| Two passes, offset multiplied by −2 | 811.76 | 11.65 | 1,239 | No |
+| SGP4 truth, two-body fit | 602.89 | 169.60 | 10,792 | Yes |
+
+The first five samples admit similar angular fits from different starting guesses. Changing the offset multiplier from 1 to −2 moved the estimated initial range from 1,024.84 to 1,024.61 km. Training residuals were 53.5 and 53.7 arcseconds, yet held-out errors were 315 and 472 km. Both solutions hit bounds. Even the full single pass made the forecast worse. The two-pass SGP4 case also hit a bound, so model mismatch deserves further testing. These are single-seed simulations.
+
+### Run and replay
+
+From the repository root with the project virtual environment installed, run the following commands. The saved results can be replayed without refitting.
+
+```bash
+uv pip install -r requirements.txt
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/eval_fit.py
+.venv/bin/python scripts/replay_fit.py
+```
+
+Open the localhost URL printed by the replay, select a scenario and press Play or drag the time slider. Stop the server with Ctrl+C. All seven experiments used about 6.6 CPU seconds locally.
+
+[Solver](src/starfield/fit.py) · [Benchmark](scripts/eval_fit.py) · [Per-second errors and fitted states](docs/results/m5.json)
+
+## M5 · Image-to-orbit replay
+
+![Replay showing the forecast and reference on the last simulated frame](docs/figures/m5_replay.png)
+
+The [demo builder](scripts/build_demo.py) renders two 20-frame passes against synthetic star fields. M2 filters groups of five exposures using the frozen threshold of 13.75. M3 links detections with a 12-pixel gate because inter-frame motion reaches 9.6 pixels. Only confirmed, measurement-updated positions from the most established active track enter the fit. The first two frames of each pass establish the track.
+
+M4 converts 36 filtered positions to directions. M5 fits a J2 trajectory and predicts the third pass before generating its images. The 21 withheld frames give a median position error of **11.57 km** and an angular error of **1,234 arcseconds**. The orbit and camera pointing used to render the reference are known in simulation. The white reference circle is for scoring and display only. The initial guess is a perturbation of the true state. These are controlled tests of refinement with known calibration and a bright target.
+
+### Does J2 improve the forecast?
+
+J2 accounts for Earth's equatorial bulge. We use the [standard acceleration formula](https://github.com/poliastro/poliastro/blob/main/src/poliastro/core/perturbations.py) with the WGS84 radius and J2 from sgp4, retaining the baseline gravitational parameter. We approximate Earth's rotation axis by inertial +Z. Drag and higher harmonics remain unmodelled.
+
+![Paired model comparisons](docs/figures/m5_gravity.png)
+
+This separate experiment uses synthetic centroids with 0.35 pixel noise, matching the original M5 protocol. Each pair uses identical observations, timestamps, SGP4 truth and initial state. For each seed we take the median over the third pass, then summarize the ten seeds (5000–5009).
+
+| Fit model | Median position error | Range across seeds | Median angular error | Flagged fits |
+|---|---:|---:|---:|---:|
+| Two-body | 168.19 km | 165.24–171.84 km | 10,863 arcsec | 10/10 |
+| J2 | 4.68 km | 0.97–18.56 km | 665 arcsec | 0/10 |
+
+J2 reduced position error for every pair. The spread reflects measurement noise for a single satellite and geometry. Different orbits, observing sites and real observations remain untested. The comparison took 37.3 CPU seconds locally.
+
+### Reproduce the final experiments
+
+From the project root with the M5 environment installed, run the following commands.
+
+```bash
+.venv/bin/python scripts/compare_gravity.py
+.venv/bin/python scripts/build_demo.py
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+```
+
+Open `outputs/replay.html` in a browser. The file includes the images and runs offline. Use the pass buttons, Play, the frame slider and the reference checkbox. The earlier WebAgg replay remains available for the seven baseline scenarios.
+
+[Paired trials](docs/results/m5_gravity.json) · [Image-based fit](docs/results/m5_demo.json) · [Replay interface](scripts/demo.html)

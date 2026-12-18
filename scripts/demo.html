@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Starfield · Orbit replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08121c;color:#e7eef4;font:16px system-ui}
+main{max-width:960px;margin:auto;padding:4vh 22px}header,section,footer,nav{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;color:#88d8cf;font:13px monospace;letter-spacing:1px}
+h1{font-size:clamp(26px,5vw,40px);margin:16px 0}h2{font-size:24px}p{color:#acbed0;line-height:1.5}
+button{border:1px solid #3b5365;border-radius:7px;background:#132433;color:inherit;padding:11px 15px;cursor:pointer;font-weight:bold}
+button[aria-pressed=true],#play{background:#87e3d5;color:#071f2d}
+section{margin:20px 0;gap:32px}canvas{width:53%;border:1px solid #3b5365;border-radius:10px;background:black}
+article{flex:1}strong{color:#87e3d5;font-size:28px}small,time,output{font:14px monospace;color:#b3cadc}
+input{flex:1;min-width:60px;accent-color:#87e3d5}nav{gap:8px}#play{width:82px}
+@media(max-width:660px){section{flex-direction:column;gap:8px}canvas,article{width:100%}nav button{padding:9px;font-size:12px}header{font-size:10px}}
+</style>
+<main>
+<header><b>STARFIELD / P7</b><span>NEW DELHI · SIMULATED ISS</span></header>
+<h1>From pixels to an orbit</h1>
+<nav><button>01 · First pass</button><button>02 · Second pass</button><button>03 · Forecast</button></nav>
+<section><canvas width="768" height="768" aria-label="Telescope image and position overlays"></canvas>
+<article><time></time><h2></h2><strong></strong><p id="detail"></p>
+<p id="legend"></p><label><input id="truth" type="checkbox" checked> Show reference position</label>
+<p><small id="status"></small></p></article></section>
+<footer><button id="play">Play</button><input aria-label="Frame" id="seek" type="range" min="0" max="60" value="12"><output></output></footer>
+</main>
+<script>
+const [report,rows]=/*DATA*/;
+const get=s=>document.querySelector(s), seek=get('#seek'), play=get('#play'), truth=get('#truth');
+const ctx=get('canvas').getContext('2d'), tabs=[...document.querySelectorAll('nav button')];
+const images=rows.map(r=>{const im=new Image();im.src='data:image/jpeg;base64,'+r.image;return im});
+let timer;
+function line(points,color){
+ ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1;
+ points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke()
+}
+function ring([x,y],color,r){
+ ctx.strokeStyle=color;ctx.lineWidth=.8;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.stroke()
+}
+function draw(){
+ const i=+seek.value, r=rows[i], pass=Math.floor(Math.min(i,59)/20), forecast=pass===2;
+ const im=images[i]; if(!im.complete){im.onload=draw;return}
+ tabs.forEach((b,k)=>b.setAttribute('aria-pressed',pass===k));
+ ctx.setTransform(3,0,0,3,0,0);ctx.drawImage(im,0,0);ctx.translate(.5,.5);
+ const path=rows.slice(pass*20,i+1).map(x=>forecast?x.prediction:x.track).filter(Boolean);
+ line(path,'#6af9df');
+ for(const xy of r.detections||[])ring(xy,'#ffb254',5);
+ if(r.track||r.prediction)ring(r.track||r.prediction,'#6af9df',3);
+ if(truth.checked)ring(r.truth,'#fff',8);
+ get('time').textContent=r.utc.replace('T',' ').replace('Z',' UTC');
+ get('h2').textContent=forecast?'Held-out position error':'Detection and tracking';
+ get('strong').textContent=forecast?r.km.toFixed(2)+' km':r.track?'Track confirmed':'Awaiting confirmation';
+ get('#detail').textContent=forecast?
+  r.arc.toFixed(1)+' arcsec angular error. The J2 forecast uses '+report.used_indices.length+' tracked positions from the first two passes. No third-pass images enter the fit.':
+  r.detections.length+' detection(s) in this frame. A five-frame filter removes stationary stars. The Kalman tracker needs three hits to confirm a track.';
+ get('#legend').innerHTML='<span style="color:#6af9df">● '+(forecast?'Forecast':'Track')+'</span>'+(forecast?'':' · <span style="color:#ffb254">○ Detection</span>')+' · ○ Reference';
+ get('#status').textContent=forecast?(report.ambiguous?'Ambiguous fit':'Median error · '+report.median_km.toFixed(2)+' km'):'256 × 256 px · 1 s cadence';
+ get('output').textContent=(i+1)+' / 61'
+}
+function stop(){clearInterval(timer);timer=null;play.textContent='Play'}
+play.onclick=()=>{if(timer)return stop();if(+seek.value===60)seek.value=0;draw();play.textContent='Pause';
+ timer=setInterval(()=>{seek.value=+seek.value+1;draw();if(+seek.value===60)stop()},300)};
+tabs.forEach((b,k)=>b.onclick=()=>{stop();seek.value=k*20;draw()});
+seek.oninput=draw;truth.onchange=draw;draw();
+</script></html>

@@ -1,0 +1,166 @@
+{
+  "rows": [
+    {
+      "seed": 5000,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 169.60373422060408,
+      "arcsec": 10792.380526124136
+    },
+    {
+      "seed": 5000,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 11.786751352872985,
+      "arcsec": 1337.3776929796973
+    },
+    {
+      "seed": 5001,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 167.17047169192568,
+      "arcsec": 10935.46274514058
+    },
+    {
+      "seed": 5001,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 5.639024667825739,
+      "arcsec": 970.7108208674576
+    },
+    {
+      "seed": 5002,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 169.5917919383038,
+      "arcsec": 10793.100624830488
+    },
+    {
+      "seed": 5002,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 3.3860883136218414,
+      "arcsec": 252.2727226453823
+    },
+    {
+      "seed": 5003,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 168.40037084405176,
+      "arcsec": 10850.379150108261
+    },
+    {
+      "seed": 5003,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 0.9708931392752913,
+      "arcsec": 167.1458629893763
+    },
+    {
+      "seed": 5004,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 165.24003831009833,
+      "arcsec": 11091.122466138397
+    },
+    {
+      "seed": 5004,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 9.636160450573922,
+      "arcsec": 1504.7503666899254
+    },
+    {
+      "seed": 5005,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 166.68344535604587,
+      "arcsec": 10974.291625091773
+    },
+    {
+      "seed": 5005,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 18.556123005005492,
+      "arcsec": 2853.1901538467127
+    },
+    {
+      "seed": 5006,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 167.98789615993525,
+      "arcsec": 10874.690932160696
+    },
+    {
+      "seed": 5006,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 2.725952605905725,
+      "arcsec": 155.09891859867622
+    },
+    {
+      "seed": 5007,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 168.46688272090287,
+      "arcsec": 10847.4490332836
+    },
+    {
+      "seed": 5007,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 2.091040222898293,
+      "arcsec": 360.18237605557704
+    },
+    {
+      "seed": 5008,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 167.90974445577848,
+      "arcsec": 10884.710726098214
+    },
+    {
+      "seed": 5008,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 3.726443924398324,
+      "arcsec": 253.84621660266683
+    },
+    {
+      "seed": 5009,
+      "model": "two-body",
+      "ambiguous": true,
+      "initial_km": 602.8934230100348,
+      "km": 171.8370644173475,
+      "arcsec": 10745.550303096048
+    },
+    {
+      "seed": 5009,
+      "model": "J2",
+      "ambiguous": false,
+      "initial_km": 404.2544259357833,
+      "km": 9.345168668272644,
+      "arcsec": 1570.4722705095578
+    }
+  ],
+  "cpu_s": 37.326235763999996,
+  "runtime_s": 37.86203492099958
+}
