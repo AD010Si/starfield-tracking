@@ -1,0 +1,19 @@
+{
+  "sequences": {
+    "train": 80,
+    "val": 24,
+    "test": 24
+  },
+  "skies": 16,
+  "frames": 640,
+  "empty_sequences": 16,
+  "train_peak_range": [
+    11.123299657591271,
+    110.0
+  ],
+  "train_speed_range": [
+    0.14999999999997624,
+    5.61513370927006
+  ],
+  "audit_seconds": 2.942
+}
