@@ -1,0 +1,672 @@
+{
+  "synthetic": {
+    "brightness": {
+      "threshold": 8.25,
+      "val": {
+        "precision": 0.0021,
+        "recall": 0.7333,
+        "f1": 0.0042,
+        "fp_per_frame": 302.65,
+        "tp": 77,
+        "fp": 36318,
+        "fn": 28,
+        "error_px": 0.4408
+      },
+      "test": {
+        "precision": 0.0022,
+        "recall": 0.7524,
+        "f1": 0.0043,
+        "fp_per_frame": 302.6583,
+        "tp": 79,
+        "fp": 36319,
+        "fn": 26,
+        "error_px": 0.7665
+      },
+      "cases": {
+        "clean": {
+          "precision": 0.0023,
+          "recall": 0.8667,
+          "f1": 0.0046,
+          "fp_per_frame": 378.5333,
+          "tp": 13,
+          "fp": 5678,
+          "fn": 2,
+          "error_px": 0.6946
+        },
+        "drift": {
+          "precision": 0.0032,
+          "recall": 0.9333,
+          "f1": 0.0063,
+          "fp_per_frame": 292.4,
+          "tp": 14,
+          "fp": 4386,
+          "fn": 1,
+          "error_px": 0.6392
+        },
+        "empty": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fp_per_frame": 292.9333,
+          "tp": 0,
+          "fp": 4394,
+          "fn": 0,
+          "error_px": null
+        },
+        "faint": {
+          "precision": 0.0002,
+          "recall": 0.0667,
+          "f1": 0.0005,
+          "fp_per_frame": 292.2,
+          "tp": 1,
+          "fp": 4383,
+          "fn": 14,
+          "error_px": 2.3618
+        },
+        "fixed": {
+          "precision": 0.0032,
+          "recall": 0.9333,
+          "f1": 0.0063,
+          "fp_per_frame": 292.8667,
+          "tp": 14,
+          "fp": 4393,
+          "fn": 1,
+          "error_px": 0.5514
+        },
+        "hot": {
+          "precision": 0.0027,
+          "recall": 0.8,
+          "f1": 0.0054,
+          "fp_per_frame": 294.3333,
+          "tp": 12,
+          "fp": 4415,
+          "fn": 3,
+          "error_px": 0.8922
+        },
+        "photon": {
+          "precision": 0.0029,
+          "recall": 0.8667,
+          "f1": 0.0058,
+          "fp_per_frame": 294.9333,
+          "tp": 13,
+          "fp": 4424,
+          "fn": 2,
+          "error_px": 0.8525
+        },
+        "read": {
+          "precision": 0.0028,
+          "recall": 0.8,
+          "f1": 0.0056,
+          "fp_per_frame": 283.0667,
+          "tp": 12,
+          "fp": 4246,
+          "fn": 3,
+          "error_px": 0.8922
+        }
+      }
+    },
+    "median": {
+      "threshold": 40.0,
+      "val": {
+        "precision": 0.0237,
+        "recall": 0.1429,
+        "f1": 0.0407,
+        "fp_per_frame": 5.15,
+        "tp": 15,
+        "fp": 618,
+        "fn": 90,
+        "error_px": 0.3629
+      },
+      "test": {
+        "precision": 0.0213,
+        "recall": 0.1429,
+        "f1": 0.0371,
+        "fp_per_frame": 5.7333,
+        "tp": 15,
+        "fp": 688,
+        "fn": 90,
+        "error_px": 0.3949
+      },
+      "cases": {
+        "clean": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.3949
+        },
+        "drift": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 11.6,
+          "tp": 0,
+          "fp": 174,
+          "fn": 15,
+          "error_px": null
+        },
+        "empty": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fp_per_frame": 11.4667,
+          "tp": 0,
+          "fp": 172,
+          "fn": 0,
+          "error_px": null
+        },
+        "faint": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 11.4,
+          "tp": 0,
+          "fp": 171,
+          "fn": 15,
+          "error_px": null
+        },
+        "fixed": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 11.4,
+          "tp": 0,
+          "fp": 171,
+          "fn": 15,
+          "error_px": null
+        },
+        "hot": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "error_px": null
+        },
+        "photon": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "error_px": null
+        },
+        "read": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "error_px": null
+        }
+      }
+    },
+    "aligned": {
+      "threshold": 19.75,
+      "val": {
+        "precision": 0.9767,
+        "recall": 0.8,
+        "f1": 0.8796,
+        "fp_per_frame": 0.0167,
+        "tp": 84,
+        "fp": 2,
+        "fn": 21,
+        "error_px": 0.4619
+      },
+      "test": {
+        "precision": 0.7822,
+        "recall": 0.7524,
+        "f1": 0.767,
+        "fp_per_frame": 0.1833,
+        "tp": 79,
+        "fp": 22,
+        "fn": 26,
+        "error_px": 0.5132
+      },
+      "cases": {
+        "clean": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.3949
+        },
+        "drift": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "fp_per_frame": 0.3333,
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "error_px": 0.4662
+        },
+        "empty": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fp_per_frame": 0.4,
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "error_px": null
+        },
+        "faint": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 0.3333,
+          "tp": 0,
+          "fp": 5,
+          "fn": 15,
+          "error_px": null
+        },
+        "fixed": {
+          "precision": 0.6471,
+          "recall": 0.7333,
+          "f1": 0.6875,
+          "fp_per_frame": 0.4,
+          "tp": 11,
+          "fp": 6,
+          "fn": 4,
+          "error_px": 0.4258
+        },
+        "hot": {
+          "precision": 1.0,
+          "recall": 0.8667,
+          "f1": 0.9286,
+          "fp_per_frame": 0.0,
+          "tp": 13,
+          "fp": 0,
+          "fn": 2,
+          "error_px": 0.6103
+        },
+        "photon": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "fp_per_frame": 0.0,
+          "tp": 12,
+          "fp": 0,
+          "fn": 3,
+          "error_px": 0.5899
+        },
+        "read": {
+          "precision": 1.0,
+          "recall": 0.8667,
+          "f1": 0.9286,
+          "fp_per_frame": 0.0,
+          "tp": 13,
+          "fp": 0,
+          "fn": 2,
+          "error_px": 0.6103
+        }
+      }
+    },
+    "matched": {
+      "threshold": 13.75,
+      "val": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "fp_per_frame": 0.0,
+        "tp": 90,
+        "fp": 0,
+        "fn": 15,
+        "error_px": 0.3892
+      },
+      "test": {
+        "precision": 0.9278,
+        "recall": 0.8571,
+        "f1": 0.8911,
+        "fp_per_frame": 0.0583,
+        "tp": 90,
+        "fp": 7,
+        "fn": 15,
+        "error_px": 0.4053
+      },
+      "cases": {
+        "clean": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.395
+        },
+        "drift": {
+          "precision": 0.8824,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "fp_per_frame": 0.1333,
+          "tp": 15,
+          "fp": 2,
+          "fn": 0,
+          "error_px": 0.4153
+        },
+        "empty": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fp_per_frame": 0.1333,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "error_px": null
+        },
+        "faint": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp_per_frame": 0.0667,
+          "tp": 0,
+          "fp": 1,
+          "fn": 15,
+          "error_px": null
+        },
+        "fixed": {
+          "precision": 0.8824,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "fp_per_frame": 0.1333,
+          "tp": 15,
+          "fp": 2,
+          "fn": 0,
+          "error_px": 0.3547
+        },
+        "hot": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.4223
+        },
+        "photon": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.4223
+        },
+        "read": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.4223
+        }
+      }
+    },
+    "stack": {
+      "threshold": 7.75,
+      "val": {
+        "precision": 1.0,
+        "recall": 0.9048,
+        "f1": 0.95,
+        "fp_per_frame": 0.0,
+        "tp": 95,
+        "fp": 0,
+        "fn": 10,
+        "error_px": 0.8684
+      },
+      "test": {
+        "precision": 0.7917,
+        "recall": 0.9048,
+        "f1": 0.8444,
+        "fp_per_frame": 0.2083,
+        "tp": 95,
+        "fp": 25,
+        "fn": 10,
+        "error_px": 0.6745
+      },
+      "cases": {
+        "clean": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.7538
+        },
+        "drift": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.7538
+        },
+        "empty": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fp_per_frame": 1.0,
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "error_px": null
+        },
+        "faint": {
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333,
+          "fp_per_frame": 0.6667,
+          "tp": 5,
+          "fp": 10,
+          "fn": 10,
+          "error_px": 0.4977
+        },
+        "fixed": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.3372
+        },
+        "hot": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.7538
+        },
+        "photon": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.7538
+        },
+        "read": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fp_per_frame": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "error_px": 0.7538
+        }
+      }
+    }
+  },
+  "spotGEO": {
+    "brightness": {
+      "threshold": 23.75,
+      "val": {
+        "precision": 0.0228,
+        "recall": 0.3053,
+        "f1": 0.0425,
+        "fp_per_frame": 24.82,
+        "tp": 29,
+        "fp": 1241,
+        "fn": 66,
+        "error_px": 0.5923
+      },
+      "test": {
+        "precision": 0.0063,
+        "recall": 0.1143,
+        "f1": 0.012,
+        "fp_per_frame": 37.66,
+        "tp": 12,
+        "fp": 1883,
+        "fn": 93,
+        "error_px": 0.5716
+      },
+      "cases": {
+        "geo": {
+          "precision": 0.0063,
+          "recall": 0.1143,
+          "f1": 0.012,
+          "fp_per_frame": 37.66,
+          "tp": 12,
+          "fp": 1883,
+          "fn": 93,
+          "error_px": 0.5716
+        }
+      }
+    },
+    "median": {
+      "threshold": 21.25,
+      "val": {
+        "precision": 0.015,
+        "recall": 0.3053,
+        "f1": 0.0285,
+        "fp_per_frame": 38.2,
+        "tp": 29,
+        "fp": 1910,
+        "fn": 66,
+        "error_px": 0.5469
+      },
+      "test": {
+        "precision": 0.0038,
+        "recall": 0.1048,
+        "f1": 0.0074,
+        "fp_per_frame": 57.22,
+        "tp": 11,
+        "fp": 2861,
+        "fn": 94,
+        "error_px": 0.487
+      },
+      "cases": {
+        "geo": {
+          "precision": 0.0038,
+          "recall": 0.1048,
+          "f1": 0.0074,
+          "fp_per_frame": 57.22,
+          "tp": 11,
+          "fp": 2861,
+          "fn": 94,
+          "error_px": 0.487
+        }
+      }
+    },
+    "aligned": {
+      "threshold": 22.25,
+      "val": {
+        "precision": 0.2069,
+        "recall": 0.1895,
+        "f1": 0.1978,
+        "fp_per_frame": 1.38,
+        "tp": 18,
+        "fp": 69,
+        "fn": 77,
+        "error_px": 0.5253
+      },
+      "test": {
+        "precision": 0.0272,
+        "recall": 0.1048,
+        "f1": 0.0432,
+        "fp_per_frame": 7.86,
+        "tp": 11,
+        "fp": 393,
+        "fn": 94,
+        "error_px": 0.6492
+      },
+      "cases": {
+        "geo": {
+          "precision": 0.0272,
+          "recall": 0.1048,
+          "f1": 0.0432,
+          "fp_per_frame": 7.86,
+          "tp": 11,
+          "fp": 393,
+          "fn": 94,
+          "error_px": 0.6492
+        }
+      }
+    },
+    "matched": {
+      "threshold": 14.5,
+      "val": {
+        "precision": 0.4138,
+        "recall": 0.1263,
+        "f1": 0.1935,
+        "fp_per_frame": 0.34,
+        "tp": 12,
+        "fp": 17,
+        "fn": 83,
+        "error_px": 0.5936
+      },
+      "test": {
+        "precision": 0.0307,
+        "recall": 0.0952,
+        "f1": 0.0464,
+        "fp_per_frame": 6.32,
+        "tp": 10,
+        "fp": 316,
+        "fn": 95,
+        "error_px": 0.6354
+      },
+      "cases": {
+        "geo": {
+          "precision": 0.0307,
+          "recall": 0.0952,
+          "f1": 0.0464,
+          "fp_per_frame": 6.32,
+          "tp": 10,
+          "fp": 316,
+          "fn": 95,
+          "error_px": 0.6354
+        }
+      }
+    }
+  },
+  "runtime_s": 51.86
+}

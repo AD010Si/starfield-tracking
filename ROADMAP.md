@@ -5,7 +5,7 @@ The first experiment asks whether five frames reveal a satellite that looks like
 | Stage | Main question | Evidence | Compute |
 |---|---|---|---|
 | M1 ✓ | Can we trust our inputs? | Labelled contact sheet and data audit | CPU |
-| M2 | Does motion improve detection? | Precision–recall curves on synthetic and real data | CPU and Kaggle |
+| M2 ✓ | Does motion improve detection? | Precision–recall curves on synthetic and real data | CPU and Kaggle |
 | M3 | Which sightings belong together? | Track overlays and held-out forecasts | CPU |
 | M4 | Can a known orbit explain a track? | Predicted sky path and angular errors | CPU |
 | M5 | Can observations improve a forecast? | Multi-pass orbit fit and replay | CPU |
@@ -23,7 +23,7 @@ Finish when a clean fixture follows its expected path, the tests pass and the co
 
 Compare a single-frame local background threshold against star alignment, temporal median subtraction and matched filtering. Map peaks back to original pixels. Check where subtraction erases slow objects. If faint targets dominate the misses, try summing frames along candidate velocities before trying a small CNN.
 
-Use [ESA spotGEO](https://zenodo.org/records/4432143) for real imagery. Its 6,400 five-frame sequences motivate M1's length. Inspect [the dataset description](https://kelvins.esa.int/spot-the-geo-satellites/dataset/) and label conventions on Kaggle first. Split labelled sequences as units. Export small results and permitted examples only.
+Use [ESA spotGEO](https://zenodo.org/records/4432143) for real imagery. Its 6,400 five-frame sequences motivate M1's length. Use a small local sample via byte ranges. Reserve Kaggle for larger experiments. Split labelled sequences as units. Export small results and permitted examples only.
 
 Match predictions one-to-one within a predeclared pixel radius. Tune on validation data. Report precision, recall, false alarms per frame and centre error separately for each domain. Include empty scenes and missed examples.
 
