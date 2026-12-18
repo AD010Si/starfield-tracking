@@ -51,3 +51,31 @@ def simulate(seed, case):
             image.flat[hot] += 500
         frames.append(np.clip(np.rint(image), 0, 65535).astype(np.uint16))
     return np.stack(frames), labels
+
+
+def crossing(seed):
+    """20 observed exposures and 5 hidden positions. Object order is stable."""
+    from scipy.ndimage import shift
+
+    rng = np.random.default_rng(seed)
+    sky = np.full((SIZE, SIZE), 40.)
+    for x, y in rng.uniform(0, SIZE, (1100, 2)):
+        add_spot(sky, x, y, np.exp(rng.uniform(np.log(5), np.log(350))))
+    centre = rng.uniform(110, 145, 2)
+    phase = rng.uniform(-.45, .45)
+    velocity = rng.uniform(3, 5)
+    t = np.arange(25) - 10 - phase
+    truth = centre + np.stack([
+        np.column_stack((velocity*t, 1.2*t)),
+        np.column_stack((-velocity*t, .8*t)),
+        np.column_stack((2*t, 54-1.5*t)),
+    ], axis=1)
+    frames = []
+    for k, positions in enumerate(truth[:20]):
+        image = shift(sky, (-.5*k, 1.5*k), order=1, mode="wrap")
+        for j, (x, y) in enumerate(positions):
+            if j == 0 and k in (6, 7):
+                continue  # target still exists, but is invisible for two exposures
+            add_spot(image, x, y, (110, 110, 32)[j])
+        frames.append(rng.poisson(image) + rng.normal(0, 3, image.shape))
+    return np.clip(np.rint(frames), 0, 65535).astype(np.uint16), truth

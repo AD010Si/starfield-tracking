@@ -2,7 +2,7 @@
 
 Can we spot a faint satellite among thousands of stars, follow it across frames and predict where it will appear next?
 
-**M2 baseline complete** · [Detector experiments](#m2--finding-moving-points) cover synthetic and real images. Real-image recall remains low.
+**M3 complete** · Tracking and forecasts evaluated on synthetic crossings.
 
 The planned demo will replay a calibrated simulated observation. It will overlay detections, linked tracks and a forecast made before revealing the last frames. A separate gallery will show how the detector performs on real telescope images.
 
@@ -101,3 +101,48 @@ python scripts/m2_examples.py
 [Full metrics by case](docs/results/m2.json) · [Detection code](src/starfield/detect.py)
 
 Real data and cropped, contrast-scaled example from [spotGEO dataset](https://doi.org/10.5281/zenodo.4432143) by Bo Chen, Daqi Liu, Tat-Jun Chin, Mark Rutten, Dawa Derksen, Marcus Märtens, Moritz von Looz, Gurvan Lecuyer and Dario Izzo, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The right panel adds filtering and annotations.
+
+## M3 · Tracking through crossings
+
+![Nearest neighbour swaps identities at crossings while Kalman keeps them. Neither recovers the faint third path with M2.](docs/figures/m3_tracks.png)
+
+Follow a colour through the crossing. On the left it doubles back because the nearest detection belongs to the other target. On the right the predicted velocity carries the track through the crossing. The dashed path at the bottom shows a shared failure on M2 detections. The faint target never becomes a confirmed track in this example.
+
+### How the comparison works
+
+Each of 12 new skies (seeds 3000–3011) contains two bright objects crossing near frame 10 and a faint third object. One bright object disappears in frames 6 and 7, counting from zero. The simulator renders only the first 20 exposures and retains five future positions for scoring. The frozen M2 matched filter runs in four disjoint five-frame batches at threshold 13.75. Results within a batch use later exposures, so this is an offline experiment.
+
+- **Nearest** greedily assigns the closest pair first and holds the last measured position during gaps.
+- **Kalman** predicts x, y and both velocity components, assigns detections jointly with the Hungarian algorithm and updates the state from each measurement. The model assumes one time unit per frame, acceleration noise of 0.12 pixels/frame² and measurement noise of 0.6 pixels (standard deviations).
+- Both use a nine-pixel gate, require three hits and retain tracks for two missed frames. Each receives the same detections. The perfect-input control supplies all true positions, including during the gap.
+
+| Input | Tracker | Coverage | ID switches | Unmatched outputs | Forecasts |
+|---|---|---:|---:|---:|---:|
+| Perfect | Nearest | 90% | 24 | 0 | 36/36 |
+| Perfect | Kalman | 90% | 0 | 0 | 36/36 |
+| M2 | Nearest | 52.08% | 24 | 24 | 24/36 |
+| M2 | Kalman | 60% | 0 | 0 | 24/36 |
+
+Coverage counts confirmed outputs matched one-to-one within three pixels across all 720 visible or hidden target positions in the observed interval. The two confirmation frames cap coverage at 90%. An ID switch counts any change from the last matched ID for a target, including after a gap.
+
+### Five hidden frames
+
+Mean Euclidean error in pixels for the **same 24 targets** matched to M2 Kalman tracks in frame 19. Persistence freezes each filtered position at that frame.
+
+| Forecast | +1 | +2 | +3 | +4 | +5 |
+|---|---:|---:|---:|---:|---:|
+| Persistence | 4.031 | 8.093 | 12.156 | 16.219 | 20.282 |
+| Kalman | 0.245 | 0.298 | 0.354 | 0.411 | 0.470 |
+
+The simulator uses constant velocity, which favours this filter. The error excludes 12 untracked targets. Real spotGEO identity tracking and physical orbit estimation remain untested.
+
+### Reproduce M3
+
+Run from the repository root using the M2 requirements and checked-in threshold file. Scenes are generated in memory.
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+python scripts/eval_tracking.py
+```
+
+[Tracker](src/starfield/tracking.py) · [Experiment](scripts/eval_tracking.py) · [Full results](docs/results/m3.json)

@@ -1,0 +1,104 @@
+{
+  "seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011
+  ],
+  "threshold": 13.75,
+  "metrics": {
+    "Perfect Nearest": {
+      "coverage": 0.9,
+      "id_switches": 24,
+      "unmatched_outputs": 0,
+      "forecast_count": 36,
+      "possible_forecasts": 36,
+      "mean_error_px": [
+        3.542,
+        7.084,
+        10.626,
+        14.168,
+        17.711
+      ],
+      "persistence_px": [
+        3.542,
+        7.084,
+        10.626,
+        14.168,
+        17.711
+      ]
+    },
+    "Perfect Kalman": {
+      "coverage": 0.9,
+      "id_switches": 0,
+      "unmatched_outputs": 0,
+      "forecast_count": 36,
+      "possible_forecasts": 36,
+      "mean_error_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "persistence_px": [
+        3.542,
+        7.084,
+        10.626,
+        14.168,
+        17.711
+      ]
+    },
+    "M2 Nearest": {
+      "coverage": 0.5208,
+      "id_switches": 24,
+      "unmatched_outputs": 24,
+      "forecast_count": 24,
+      "possible_forecasts": 36,
+      "mean_error_px": [
+        3.956,
+        8.014,
+        12.075,
+        16.138,
+        20.201
+      ],
+      "persistence_px": [
+        3.956,
+        8.014,
+        12.075,
+        16.138,
+        20.201
+      ]
+    },
+    "M2 Kalman": {
+      "coverage": 0.6,
+      "id_switches": 0,
+      "unmatched_outputs": 0,
+      "forecast_count": 24,
+      "possible_forecasts": 36,
+      "mean_error_px": [
+        0.245,
+        0.298,
+        0.354,
+        0.411,
+        0.47
+      ],
+      "persistence_px": [
+        4.031,
+        8.093,
+        12.156,
+        16.219,
+        20.282
+      ]
+    }
+  },
+  "seconds": 18.38
+}
